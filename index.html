@@ -3,347 +3,218 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechnoPro Contracting Services W.L.L. | Construction, HVAC &amp; MEP, Landscaping in Bahrain</title>
-  <meta name="description" content="TechnoPro Contracting Services W.L.L. provides construction, HVAC and MEP, and landscaping services across the Kingdom of Bahrain.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>TechnoPro Contracting Services W.L.L.</title>
+  <meta name="description" content="TechnoPro Contracting Services W.L.L. | Construction | HVAC &amp; MEP | Landscaping &amp; Gardening">
+  <meta name="theme-color" content="#0b2f78">
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap">
-
-  <style>
-    :root {
-      --navy: #0a2a5e;
-      --blue: #1257b0;
-      --pale: #eef5fd;
-      --line: #cfe0f5;
-      --text: #24344d;
-      --white: #fff;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Roboto, Arial, sans-serif; color: var(--text); background: var(--white); line-height: 1.65; }
-    [lang="ar"] { font-family: Cairo, Tahoma, sans-serif; }
-    a { color: var(--blue); }
-    section[id] { scroll-margin-top: 140px; }
-    .wrap { width: min(1100px, 100% - 40px); margin: 0 auto; }
-    h1, h2, h3 { color: var(--navy); line-height: 1.3; }
-    h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
-    h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
-    h3 { font-size: 1.05rem; }
-
-    /* Header */
-    header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 3px solid var(--blue); }
-    .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 0; }
-    .brand { text-decoration: none; color: var(--navy); line-height: 1.35; }
-    .brand strong { display: block; font-size: 1.1rem; }
-    .brand span { display: block; font-weight: 600; font-size: .95rem; }
-    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
-    nav a { text-decoration: none; color: var(--navy); font-weight: 500; font-size: .92rem; }
-    nav a:hover { color: var(--blue); text-decoration: underline; }
-
-    .btn { display: inline-block; background: var(--blue); color: var(--white); border: 2px solid var(--blue); border-radius: 6px; padding: 10px 22px; font: 500 .95rem Roboto, Arial, sans-serif; text-decoration: none; cursor: pointer; }
-    .btn:hover { background: var(--navy); border-color: var(--navy); }
-    nav a.btn { color: var(--white); padding: 6px 16px; }
-    nav a.btn:hover { color: var(--white); text-decoration: none; }
-
-    /* Photos are shown clean: no tint, frame or text on top */
-    .banner { display: block; width: 100%; height: clamp(200px, 38vw, 460px); object-fit: cover; }
-
-    .block { padding: 56px 0; }
-    .block.pale { background: var(--pale); }
-    .hero { background: var(--navy); color: var(--white); padding: 40px 0; }
-    .hero h1 { color: var(--white); }
-    .hero p { max-width: 700px; margin-top: 10px; }
-    .hero [lang="ar"] { font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 700; max-width: none; text-align: right; }
-
-    .eyebrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; color: var(--blue); font-weight: 700; border-bottom: 2px solid var(--line); padding-bottom: 8px; margin-bottom: 22px; text-transform: uppercase; }
-    .eyebrow [lang="ar"] { text-transform: none; }
-    h2[lang="ar"], p.ar-sub { text-align: right; }
-    h2 + h2 { margin-top: 4px; }
-    .overview { margin: 18px 0 30px; max-width: 850px; }
-
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; list-style: none; }
-    .cards li { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 8px; padding: 20px; }
-    .cards h3[lang="ar"] { text-align: right; color: var(--blue); margin: 2px 0 10px; }
-
-    .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 30px; padding: 22px 24px; background: var(--navy); color: var(--white); border-radius: 8px; }
-    .cta p { font-weight: 500; flex: 1 1 320px; }
-    .cta .btn { background: var(--white); border-color: var(--white); color: var(--navy); }
-
-    .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; list-style: none; margin-top: 24px; }
-    .points li { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
-
-    /* Contact */
-    .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px; margin-top: 24px; }
-    form { display: grid; gap: 14px; }
-    label { display: grid; gap: 4px; font-weight: 500; color: var(--navy); }
-    input, select, textarea { width: 100%; font: 400 1rem Roboto, Arial, sans-serif; padding: 10px 12px; border: 1px solid #9db9df; border-radius: 6px; background: var(--white); color: var(--text); }
-    .note { font-size: .85rem; }
-    address { font-style: normal; display: grid; gap: 8px; margin-bottom: 18px; }
-    iframe { display: block; width: 100%; height: 300px; border: 0; }
-
-    footer { background: var(--navy); color: var(--white); padding: 34px 0; font-size: .95rem; }
-    footer a { color: var(--white); }
-    footer .wrap { display: grid; gap: 8px; }
-    footer [lang="ar"] { text-align: right; }
-
-    /* On small screens the header is too tall to stay pinned */
-    @media (max-width: 700px) {
-      header { position: static; }
-      section[id] { scroll-margin-top: 0; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Caveat:wght@600&family=Roboto:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="src/css/site.css">
+  <script>
+    document.documentElement.classList.add('js');
+    /* If the animation scripts never load, show the page anyway */
+    setTimeout(function () { if (!window.siteReady) document.documentElement.classList.remove('js'); }, 4000);
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <script src="src/js/site.js" defer></script>
 </head>
 
+<!--
+  All wording comes from the client's bilingual content document. Only button and menu labels
+  (Home, Our Divisions, Contact Us, Learn More, Get a Quotation...) come from the design image.
+  Do not add copy that the client has not supplied.
+-->
 <body>
 
-  <header>
-    <div class="wrap head">
-      <!-- Official TP logo goes here once the file is available -->
-      <a class="brand" href="#top">
-        <strong>TechnoPro Contracting Services W.L.L.</strong>
-        <span lang="ar" dir="rtl">شركة تكنوبرو للخدمات المقاولات ذ.م.م.</span>
-      </a>
-      <nav aria-label="Main">
-        <a href="#construction">Construction</a>
-        <a href="#hvac-mep">HVAC &amp; MEP</a>
-        <a href="#landscaping">Landscaping</a>
-        <a href="#aboutus">About Us</a>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5M14 6a6 6 0 0 1 6 6v3M4 15v-3a6 6 0 0 1 6-6M3 15h18a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.340 7l17.320 10M20.660 7L3.340 17M9 4l3 3 3-3M9 20l3-3 3 3M3.300 11l4-1-1-4M20.700 13l-4 1 1 4M20.700 11l-4-1 1-4M3.300 13l4 1-1 4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.480 19 2c1 2 2 4.180 2 8 0 5.500-4.780 10-10 10zM2 21c0-3 1.850-5.360 5.080-6C9.500 14.520 12 13 13 12"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1C11 20 4 13 4 5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.300zM9 8c-1 3 3 7.500 6.500 7l1-1.500-2.500-1.200-1 1c-1.200-.5-2.300-1.600-2.800-2.800l1-1L10 7z"/></symbol>
+  </svg>
+
+  <div class="topbar" id="home">
+    <div class="wrap topbar-row">
+      <!-- Stand-in cropped from the design image. Replace with the client's original logo file. -->
+      <a class="logo" href="#home"><img src="src/assets/images/tp-logo.png" width="230" height="66" alt="Techno Pro Contracting Services"></a>
+      <div class="company pair">
+        <strong dir="ltr">TechnoPro Contracting Services W.L.L.</strong>
+        <strong lang="ar" dir="rtl">شركة تكنوبرو للخدمات المقاولات ذ.م.م.</strong>
+      </div>
+      <ul class="top-contact">
+        <li><svg class="icon"><use href="#i-phone"/></svg><span><a dir="ltr" href="tel:+97333557361">+973-33557361</a><br><a dir="ltr" href="tel:+97333382039">+973-33382039</a></span></li>
+        <li><svg class="icon"><use href="#i-mail"/></svg><a dir="ltr" href="mailto:info@technoprobh.com">info@technoprobh.com</a></li>
+        <li><svg class="icon"><use href="#i-pin"/></svg><span dir="ltr">Office 2401, Road 735,<br>Alsharqi (East Riffa), Block 907,<br>Kingdom of Bahrain</span></li>
+      </ul>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap nav-row">
+      <div id="menu" class="menu">
+        <a href="#home">Home</a>
+        <div class="drop">
+          <a href="#divisions">Our Divisions <span class="caret" aria-hidden="true"></span></a>
+          <div class="drop-list">
+            <a href="#construction">Construction Division</a>
+            <a href="#hvac-mep">HVAC &amp; MEP Division</a>
+            <a href="#landscaping">Landscaping &amp; Gardening Division</a>
+          </div>
+        </div>
         <a href="#contactus">Contact Us</a>
-        <a class="btn" href="https://wa.me/97333557361" target="_blank" rel="noopener">WhatsApp</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-
-    <img class="banner" src="https://ik.imagekit.io/rif2j29ksn/TechnoPro/Web/bg-images/img-09.jpg?updatedAt=1725124679257" alt="Engineer overlooking an industrial plant at sunset">
-
-    <div class="hero">
-      <div class="wrap">
-        <h1>TechnoPro Contracting Services W.L.L.</h1>
-        <p lang="ar" dir="rtl">شركة تكنوبرو للخدمات المقاولات ذ.م.م.</p>
-        <p>Construction, HVAC &amp; MEP, and Landscaping &amp; Gardening services across the Kingdom of Bahrain.</p>
       </div>
     </div>
+    <div class="progress" aria-hidden="true"></div>
+  </nav>
 
-    <!-- Division 1 -->
-    <section id="construction">
-      <img class="banner" src="https://ik.imagekit.io/rif2j29ksn/TechnoPro/Web/bg-images/img-85.jpg?updatedAt=1725124678332" alt="Construction crew working on a building structure">
-      <div class="block">
-        <div class="wrap">
-          <p class="eyebrow"><span>Construction Division</span><span lang="ar" dir="rtl">قسم الإنشاءات</span></p>
-          <h2>Civil Construction, Structural Fabrication, Maintenance &amp; Manpower</h2>
-          <h2 lang="ar" dir="rtl">الإنشاءات المدنية، التصنيع الإنشائي، الصيانة والعمالة الفنية</h2>
-          <p class="overview">TechnoPro Contracting Services W.L.L.’s Construction Division brings together civil engineering, heavy fabrication, industrial upkeep, and skilled workforce deployment under one roof. Backed by experienced coordinators, certified technicians, and safety-focused site supervision, we execute projects on schedule across industrial, commercial, and infrastructure sites in the Kingdom of Bahrain.</p>
-          <ul class="cards">
-            <li>
-              <h3>Building Construction &amp; Civil Works</h3>
-              <h3 lang="ar" dir="rtl">أعمال البناء والإنشاءات المدنية</h3>
-              <p>New construction, extensions, structural concrete repairs, grouting, waterproofing, blockwork, plastering, industrial and commercial painting, and fit-out/finishing works.</p>
-            </li>
-            <li>
-              <h3>Structural &amp; Mechanical Piping Fabrication</h3>
-              <h3 lang="ar" dir="rtl">التصنيع الإنشائي وتمديد الأنابيب الميكانيكية</h3>
-              <p>Custom steel structures, platforms, heavy-duty trench covers, fencing enclosures, pipe spools, process piping fabrication, modifications, and on-site installation.</p>
-            </li>
-            <li>
-              <h3>Industrial Maintenance</h3>
-              <h3 lang="ar" dir="rtl">الصيانة الصناعية</h3>
-              <p>Ongoing plant and facility upkeep, shutdown support, equipment installation, high-level structural bolting and inspections, and MEP maintenance.</p>
-            </li>
-            <li>
-              <h3>Technical Manpower Supply</h3>
-              <h3 lang="ar" dir="rtl">توفير العمالة الفنية</h3>
-              <p>Qualified and experienced welders, pipe fitters, fabricators, electricians, plumbers, civil technicians, riggers, helpers, and site supervisors for short-term and long-term project deployments.</p>
-            </li>
-          </ul>
-          <div class="cta">
-            <p>Planning a civil build, fabrication job, or shutdown? Share your BOQ or site requirements for a quotation.</p>
-            <a class="btn" href="#contactus" data-division="Construction">Request a quotation</a>
+  <main>
+
+    <section class="hero">
+      <div class="hero-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-inner">
+        <div class="pair">
+          <h1 dir="ltr" data-split>TechnoPro Contracting Services W.L.L.</h1>
+          <p class="hero-ar" lang="ar" dir="rtl" data-split>شركة تكنوبرو للخدمات المقاولات ذ.م.م.</p>
+        </div>
+        <p class="hero-lead" dir="ltr"><span>Construction</span><span>HVAC &amp; MEP</span><span>Landscaping &amp; Gardening</span></p>
+        <a class="btn" href="#contactus">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-photo"><img src="src/assets/images/hero.jpg" width="532" height="235" alt=""></div>
+    </section>
+
+    <section id="divisions" class="wrap divisions">
+      <a class="division tilt" href="#construction">
+        <span class="division-photo"><img src="src/assets/images/construction.jpg" width="285" height="79" alt=""></span>
+        <span class="badge"><svg class="icon bob"><use href="#i-helmet"/></svg></span>
+        <span class="division-text">
+          <span class="pair"><strong dir="ltr">Construction Division</strong><strong lang="ar" dir="rtl">قسم الإنشاءات</strong></span>
+          <span dir="ltr">Civil Construction, Structural Fabrication, Maintenance &amp; Manpower</span>
+          <span class="pill">Learn More <svg class="icon"><use href="#i-arrow"/></svg></span>
+        </span>
+      </a>
+      <a class="division tilt" href="#hvac-mep">
+        <span class="division-photo"><img src="src/assets/images/hvac.jpg" width="285" height="79" alt=""></span>
+        <span class="badge"><svg class="icon spin"><use href="#i-snow"/></svg></span>
+        <span class="division-text">
+          <span class="pair"><strong dir="ltr">HVAC &amp; MEP Division</strong><strong lang="ar" dir="rtl">قسم التكييف والأعمال الكهروميكانيكية</strong></span>
+          <span dir="ltr">HVAC, Chiller &amp; MEP Services Across Bahrain</span>
+          <span class="pill">Learn More <svg class="icon"><use href="#i-arrow"/></svg></span>
+        </span>
+      </a>
+      <a class="division tilt" href="#landscaping">
+        <span class="division-photo"><img src="src/assets/images/landscaping.jpg" width="285" height="79" alt=""></span>
+        <span class="badge"><svg class="icon sway"><use href="#i-leaf"/></svg></span>
+        <span class="division-text">
+          <span class="pair"><strong dir="ltr">Landscaping &amp; Gardening Division</strong><strong lang="ar" dir="rtl">قسم تنسيق الحدائق والبستنة</strong></span>
+          <span dir="ltr">Landscaping, Irrigation &amp; Grounds Maintenance</span>
+          <span class="pill">Learn More <svg class="icon"><use href="#i-arrow"/></svg></span>
+        </span>
+      </a>
+    </section>
+
+    <section id="construction" class="section">
+      <div class="wrap detail">
+        <div class="detail-main">
+          <span class="badge big reveal"><svg class="icon bob"><use href="#i-helmet"/></svg></span>
+          <div class="pair kicker reveal"><span dir="ltr">Construction Division</span><span lang="ar" dir="rtl">قسم الإنشاءات</span></div>
+          <div class="pair">
+            <h2 dir="ltr" data-split>Civil Construction, Structural Fabrication, Maintenance &amp; Manpower</h2>
+            <p class="h2-ar" lang="ar" dir="rtl" data-split>الإنشاءات المدنية، التصنيع الإنشائي، الصيانة والعمالة الفنية</p>
           </div>
+          <p class="reveal" dir="ltr">TechnoPro Contracting Services W.L.L.’s Construction Division brings together civil engineering, heavy fabrication, industrial upkeep, and skilled workforce deployment under one roof. Backed by experienced coordinators, certified technicians, and safety-focused site supervision, we execute projects on schedule across industrial, commercial, and infrastructure sites in the Kingdom of Bahrain.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Division 2 -->
-    <section id="hvac-mep">
-      <img class="banner" src="https://ik.imagekit.io/rif2j29ksn/TechnoPro/Web/bg-images/img-89.jpg?updatedAt=1725124680953" alt="Technician working on industrial piping and valves">
-      <div class="block pale">
-        <div class="wrap">
-          <p class="eyebrow"><span>HVAC &amp; MEP Division</span><span lang="ar" dir="rtl">قسم التكييف والأعمال الكهروميكانيكية</span></p>
-          <h2>HVAC, Chiller &amp; MEP Services Across Bahrain</h2>
-          <h2 lang="ar" dir="rtl">خدمات التكييف والمبردات والأعمال الكهروميكانيكية في البحرين</h2>
-          <p class="overview">Our HVAC &amp; MEP Division delivers reliable cooling, mechanical, electrical, and plumbing solutions for commercial buildings, industrial facilities, and residential developments across Bahrain. From new installations to preventive maintenance and emergency troubleshooting, our technical team keeps systems operating efficiently in demanding Gulf conditions.</p>
-          <ul class="cards">
-            <li>
-              <h3>HVAC &amp; Chiller Systems</h3>
-              <h3 lang="ar" dir="rtl">أنظمة التكييف والمبردات</h3>
-              <p>Supply, installation, testing, and commissioning of chillers, AHUs, FCUs, package units, and split/VRF systems.</p>
-            </li>
-            <li>
-              <h3>Chilled Water Piping &amp; Ducting</h3>
-              <h3 lang="ar" dir="rtl">تمديدات المياه المبردة والمجاري الهوائية</h3>
-              <p>Custom chilled water piping networks, insulation, duct fabrication, modification, and valve replacement.</p>
-            </li>
-            <li>
-              <h3>Compressors, Pumps &amp; Control Panels</h3>
-              <h3 lang="ar" dir="rtl">الضواغط والمضخات ولوحات التحكم</h3>
-              <p>Repair, overhaul, alignment, and maintenance of compressors, booster/circulation pumps, electrical switchgear, and HVAC control panels.</p>
-            </li>
-            <li>
-              <h3>Preventive &amp; Corrective Maintenance</h3>
-              <h3 lang="ar" dir="rtl">الصيانة الوقائية والتصحيحية</h3>
-              <p>Annual Maintenance Contracts (AMCs), routine servicing, fault diagnostics, and breakdown support.</p>
-            </li>
-          </ul>
-          <div class="cta">
-            <p>Need reliable HVAC or chiller support for your facility? Request a site inspection and quotation from our engineering team.</p>
-            <a class="btn" href="#contactus" data-division="HVAC &amp; MEP">Request an inspection</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Division 3 -->
-    <section id="landscaping">
-      <!-- Add a landscaping photo here as <img class="banner"> once one is available -->
-      <div class="block">
-        <div class="wrap">
-          <p class="eyebrow"><span>Landscaping &amp; Gardening Division</span><span lang="ar" dir="rtl">قسم تنسيق الحدائق والبستنة</span></p>
-          <h2>Landscaping, Irrigation &amp; Grounds Maintenance</h2>
-          <h2 lang="ar" dir="rtl">تنسيق الحدائق وأنظمة الري وصيانة المساحات الخضراء</h2>
-          <p class="overview">The Landscaping &amp; Gardening Division designs, builds, and maintains functional, vibrant outdoor spaces for corporate towers, hotels, residential compounds, and industrial premises throughout Bahrain. We combine practical site preparation with disciplined ongoing care tailored to the local climate.</p>
-          <ul class="cards">
-            <li>
-              <h3>Garden Layout &amp; Site Preparation</h3>
-              <h3 lang="ar" dir="rtl">تخطيط الحدائق وتجهيز المواقع</h3>
-              <p>Grading, soil conditioning, hardscape/softscape preparation, and outdoor layout planning.</p>
-            </li>
-            <li>
-              <h3>Ornamental &amp; Tropical Planting</h3>
-              <h3 lang="ar" dir="rtl">الزراعة التجميلية والاستوائية</h3>
-              <p>Supply and planting of shade trees, shrubs, groundcovers, turf, and seasonal flowers.</p>
-            </li>
-            <li>
-              <h3>Irrigation Systems</h3>
-              <h3 lang="ar" dir="rtl">أنظمة الري</h3>
-              <p>Installation, modification, and maintenance of automated drip and sprinkler irrigation networks.</p>
-            </li>
-            <li>
-              <h3>Routine Grounds Maintenance</h3>
-              <h3 lang="ar" dir="rtl">الصيانة الدورية للمساحات الخضراء</h3>
-              <p>Daily or scheduled garden labor, watering, pruning, fertilization, pest control, and lawn upkeep under flexible Annual Maintenance Contracts (AMCs).</p>
-            </li>
-          </ul>
-          <div class="cta">
-            <p>Keep your property’s outdoor spaces green year-round. Contact us for a tailored landscaping proposal or AMC.</p>
-            <a class="btn" href="#contactus" data-division="Landscaping &amp; Gardening">Request a proposal</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="aboutus">
-      <img class="banner" src="https://ik.imagekit.io/rif2j29ksn/TechnoPro/Web/bg-images/img-14.jpg?updatedAt=1725124679595" alt="Industrial storage tanks at night">
-      <div class="block pale">
-        <div class="wrap">
-          <h2>About Us</h2>
-          <p class="overview">TechnoPro Contracting Services W.L.L. provides high-quality contracting, engineering, and all related support services to all clients. The company is controlled by a management team with a clear focus on quality and safety in its field of operations, and with a high level of expertise. Our qualified and experienced personnel effectively manage the estimation, engineering planning, management, construction, safety, quality control/quality assurance, and cost control of projects. We are able to offer specialized areas of construction, including civil, mechanical, piping, insulation, environmental and various other areas. In addition to our highly qualified workforce, we also have a considerable fleet of construction equipment. Our head office is located in East Riffa, Bahrain, and we have operations all over the Kingdom of Bahrain. The operations of the company and scope of activities have been expanding and diversifying. Workshops, yards, warehouses, and employee accommodation facilities are under formation at various places in the Kingdom of Bahrain. We look forward to a long-standing business relationship with our esteemed customers through our sincere services.</p>
-
-          <h2>Quality Policy</h2>
-          <p class="overview">It is the policy of TechnoPro to maintain a quality system designed to meet the needs, expectations and requirements of customers. We are committed to rigorous implementation of our quality management system through the establishment and ongoing review of specific measurable quality objectives.</p>
-          <ul class="points">
-            <li>We deliver a quality service to maintain excellent customer relations.</li>
-            <li>Customer satisfaction remains inherent to our business.</li>
-            <li>We have the skills and resources to fulfil our customer requirements.</li>
-            <li>Our staff are fully trained and involved in quality improvement.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="wrap">
-        <h2>Why Choose Us?</h2>
-        <ul class="points">
-          <li><h3>Timely Project Completion</h3><p>We understand the importance of deadlines and strive to deliver projects on time, every time.</p></li>
-          <li><h3>Uncompromising Quality</h3><p>Our focus on quality ensures that we exceed client expectations with every project.</p></li>
-          <li><h3>Competitive Pricing</h3><p>We offer cost-effective solutions without compromising on quality or service.</p></li>
-          <li><h3>Exceptional Customer Service</h3><p>Your satisfaction is our priority. We are dedicated to providing responsive, reliable, and personalized service.</p></li>
+        <ul class="services">
+          <li class="slide"><div class="pair"><h3 dir="ltr">Building Construction &amp; Civil Works</h3><h3 lang="ar" dir="rtl">أعمال البناء والإنشاءات المدنية</h3></div><p dir="ltr">New construction, extensions, structural concrete repairs, grouting, waterproofing, blockwork, plastering, industrial and commercial painting, and fit-out/finishing works.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Structural &amp; Mechanical Piping Fabrication</h3><h3 lang="ar" dir="rtl">التصنيع الإنشائي وتمديد الأنابيب الميكانيكية</h3></div><p dir="ltr">Custom steel structures, platforms, heavy-duty trench covers, fencing enclosures, pipe spools, process piping fabrication, modifications, and on-site installation.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Industrial Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الصناعية</h3></div><p dir="ltr">Ongoing plant and facility upkeep, shutdown support, equipment installation, high-level structural bolting and inspections, and MEP maintenance.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Technical Manpower Supply</h3><h3 lang="ar" dir="rtl">توفير العمالة الفنية</h3></div><p dir="ltr">Qualified and experienced welders, pipe fitters, fabricators, electricians, plumbers, civil technicians, riggers, helpers, and site supervisors for short-term and long-term project deployments.</p></li>
         </ul>
       </div>
+      <div class="wrap cta reveal"><p dir="ltr">Planning a civil build, fabrication job, or shutdown? Share your BOQ or site requirements for a quotation.</p><a class="btn" href="#contactus" data-division="Construction">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     </section>
 
-    <section id="contactus">
-      <img class="banner" src="https://ik.imagekit.io/rif2j29ksn/TechnoPro/Web/bg-images/img-95.jpg?updatedAt=1725124678549" alt="Site engineer in front of a processing plant">
-      <div class="block pale">
-        <div class="wrap">
-          <h2>Let’s Work Together!</h2>
-          <p class="overview">Contact us today to discuss how we can support your project with our tailored solutions.</p>
-          <div class="contact">
-            <form id="enquiry">
-              <label>Name <input name="name" required autocomplete="name"></label>
-              <label>Phone <input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
-              <label>Enquiry
-                <select name="division" required>
-                  <option value="">Select a service</option>
-                  <option>Construction</option>
-                  <option>HVAC &amp; MEP</option>
-                  <option>Landscaping &amp; Gardening</option>
-                  <option>Cleaning Services</option>
-                </select>
-              </label>
-              <label>Message <textarea name="message" rows="5" required></textarea></label>
-              <button class="btn" type="submit">Send enquiry</button>
-              <p class="note">This opens your email app with the enquiry filled in, addressed to info@technoprobh.com.</p>
-            </form>
-            <div>
-              <address>
-                <span>Office 2401, Road 735, Alsharqi (East Riffa), Block 907, Kingdom of Bahrain</span>
-                <span>Email: <a href="mailto:info@technoprobh.com">info@technoprobh.com</a></span>
-                <span>Phone: <bdi dir="ltr"><a href="tel:+97333557361">+973-33557361</a> | <a href="tel:+97333382039">+973-33382039</a></bdi></span>
-              </address>
-              <iframe title="TechnoPro office location" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4260.158317436301!2d50.570521672006194!3d26.12006819724766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjbCsDA3JzExLjgiTiA1MMKwMzQnMTkuNyJF!5e0!3m2!1sen!2sin!4v1726597317402!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
+    <section id="hvac-mep" class="section tint">
+      <div class="wrap detail">
+        <div class="detail-main">
+          <span class="badge big reveal"><svg class="icon spin"><use href="#i-snow"/></svg></span>
+          <div class="pair kicker reveal"><span dir="ltr">HVAC &amp; MEP Division</span><span lang="ar" dir="rtl">قسم التكييف والأعمال الكهروميكانيكية</span></div>
+          <div class="pair">
+            <h2 dir="ltr" data-split>HVAC, Chiller &amp; MEP Services Across Bahrain</h2>
+            <p class="h2-ar" lang="ar" dir="rtl" data-split>خدمات التكييف والمبردات والأعمال الكهروميكانيكية في البحرين</p>
           </div>
+          <p class="reveal" dir="ltr">Our HVAC &amp; MEP Division delivers reliable cooling, mechanical, electrical, and plumbing solutions for commercial buildings, industrial facilities, and residential developments across Bahrain. From new installations to preventive maintenance and emergency troubleshooting, our technical team keeps systems operating efficiently in demanding Gulf conditions.</p>
         </div>
+        <ul class="services">
+          <li class="slide"><div class="pair"><h3 dir="ltr">HVAC &amp; Chiller Systems</h3><h3 lang="ar" dir="rtl">أنظمة التكييف والمبردات</h3></div><p dir="ltr">Supply, installation, testing, and commissioning of chillers, AHUs, FCUs, package units, and split/VRF systems.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Chilled Water Piping &amp; Ducting</h3><h3 lang="ar" dir="rtl">تمديدات المياه المبردة والمجاري الهوائية</h3></div><p dir="ltr">Custom chilled water piping networks, insulation, duct fabrication, modification, and valve replacement.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Compressors, Pumps &amp; Control Panels</h3><h3 lang="ar" dir="rtl">الضواغط والمضخات ولوحات التحكم</h3></div><p dir="ltr">Repair, overhaul, alignment, and maintenance of compressors, booster/circulation pumps, electrical switchgear, and HVAC control panels.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Preventive &amp; Corrective Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الوقائية والتصحيحية</h3></div><p dir="ltr">Annual Maintenance Contracts (AMCs), routine servicing, fault diagnostics, and breakdown support.</p></li>
+        </ul>
       </div>
+      <div class="wrap cta reveal"><p dir="ltr">Need reliable HVAC or chiller support for your facility? Request a site inspection and quotation from our engineering team.</p><a class="btn" href="#contactus" data-division="HVAC &amp; MEP">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+    </section>
+
+    <section id="landscaping" class="section">
+      <div class="wrap detail">
+        <div class="detail-main">
+          <span class="badge big reveal"><svg class="icon sway"><use href="#i-leaf"/></svg></span>
+          <div class="pair kicker reveal"><span dir="ltr">Landscaping &amp; Gardening Division</span><span lang="ar" dir="rtl">قسم تنسيق الحدائق والبستنة</span></div>
+          <div class="pair">
+            <h2 dir="ltr" data-split>Landscaping, Irrigation &amp; Grounds Maintenance</h2>
+            <p class="h2-ar" lang="ar" dir="rtl" data-split>تنسيق الحدائق وأنظمة الري وصيانة المساحات الخضراء</p>
+          </div>
+          <p class="reveal" dir="ltr">The Landscaping &amp; Gardening Division designs, builds, and maintains functional, vibrant outdoor spaces for corporate towers, hotels, residential compounds, and industrial premises throughout Bahrain. We combine practical site preparation with disciplined ongoing care tailored to the local climate.</p>
+        </div>
+        <ul class="services">
+          <li class="slide"><div class="pair"><h3 dir="ltr">Garden Layout &amp; Site Preparation</h3><h3 lang="ar" dir="rtl">تخطيط الحدائق وتجهيز المواقع</h3></div><p dir="ltr">Grading, soil conditioning, hardscape/softscape preparation, and outdoor layout planning.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Ornamental &amp; Tropical Planting</h3><h3 lang="ar" dir="rtl">الزراعة التجميلية والاستوائية</h3></div><p dir="ltr">Supply and planting of shade trees, shrubs, groundcovers, turf, and seasonal flowers.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Irrigation Systems</h3><h3 lang="ar" dir="rtl">أنظمة الري</h3></div><p dir="ltr">Installation, modification, and maintenance of automated drip and sprinkler irrigation networks.</p></li>
+          <li class="slide"><div class="pair"><h3 dir="ltr">Routine Grounds Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الدورية للمساحات الخضراء</h3></div><p dir="ltr">Daily or scheduled garden labor, watering, pruning, fertilization, pest control, and lawn upkeep under flexible Annual Maintenance Contracts (AMCs).</p></li>
+        </ul>
+      </div>
+      <div class="wrap cta reveal"><p dir="ltr">Keep your property’s outdoor spaces green year-round. Contact us for a tailored landscaping proposal or AMC.</p><a class="btn" href="#contactus" data-division="Landscaping &amp; Gardening">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     </section>
 
   </main>
 
-  <footer>
-    <div class="wrap">
-      <strong>TechnoPro Contracting Services W.L.L.</strong>
-      <strong lang="ar" dir="rtl">شركة تكنوبرو للخدمات المقاولات ذ.م.م.</strong>
-      <span>Office 2401, Road 735, Alsharqi (East Riffa), Block 907, Kingdom of Bahrain</span>
-      <span>Email: <a href="mailto:info@technoprobh.com">info@technoprobh.com</a></span>
-      <span>Phone: <bdi dir="ltr"><a href="tel:+97333557361">+973-33557361</a> | <a href="tel:+97333382039">+973-33382039</a></bdi></span>
-      <span>&copy; <span id="year">2026</span> TechnoPro</span>
+  <footer id="contactus" class="footer">
+    <div class="wrap footer-row">
+      <div class="reveal">
+        <h2>Contact Us</h2>
+        <div class="pair company-foot">
+          <strong dir="ltr">TechnoPro Contracting Services W.L.L.</strong>
+          <strong lang="ar" dir="rtl">شركة تكنوبرو للخدمات المقاولات ذ.م.م.</strong>
+        </div>
+        <ul class="details">
+          <li><svg class="icon"><use href="#i-pin"/></svg><span dir="ltr">Office 2401, Road 735, Alsharqi (East Riffa),<br>Block 907, Kingdom of Bahrain</span></li>
+          <li><svg class="icon"><use href="#i-phone"/></svg><span dir="ltr"><a href="tel:+97333557361">+973-33557361</a> | <a href="tel:+97333382039">+973-33382039</a></span></li>
+          <li><svg class="icon"><use href="#i-mail"/></svg><a dir="ltr" href="mailto:info@technoprobh.com">info@technoprobh.com</a></li>
+          <li><svg class="icon"><use href="#i-whatsapp"/></svg><a dir="ltr" href="https://wa.me/97333557361" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+      <form id="enquiry" class="reveal">
+        <h2><label for="division">Enquiry</label></h2>
+        <select id="division" name="division" required>
+          <option value="">Select Division</option>
+          <option>Construction</option>
+          <option>HVAC &amp; MEP</option>
+          <option>Landscaping &amp; Gardening</option>
+          <option>Cleaning Services</option>
+        </select>
+        <button class="btn" type="submit">Submit Enquiry <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </form>
+      <iframe class="reveal" title="Map" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4260.158317436301!2d50.570521672006194!3d26.12006819724766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjbCsDA3JzExLjgiTiA1MMKwMzQnMTkuNyJF!5e0!3m2!1sen!2sin!4v1726597317402!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
+    <p class="wrap copyright" dir="ltr">&copy; <span id="year">2026</span> TechnoPro</p>
   </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    var form = document.getElementById('enquiry');
-
-    document.querySelectorAll('[data-division]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        form.elements.division.value = link.dataset.division;
-      });
-    });
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      var f = form.elements;
-      var subject = 'Website enquiry: ' + f.division.value;
-      var body = 'Name: ' + f.name.value + '\nPhone: ' + f.phone.value + '\n\n' + f.message.value;
-      window.location.href = 'mailto:info@technoprobh.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
-  </script>
 
 </body>
 
