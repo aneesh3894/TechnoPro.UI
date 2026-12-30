@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0b2f78">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Caveat:wght@600&family=Roboto:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="src/css/site.css">
   <script>
     document.documentElement.classList.add('js');
@@ -20,6 +20,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
   <script src="src/js/site.js" defer></script>
+  <script src="src/js/scene.js" defer></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 
 <!--
@@ -27,7 +29,7 @@
   (Home, Our Divisions, Contact Us, Learn More, Get a Quotation...) come from the design image.
   Do not add copy that the client has not supplied.
 -->
-<body>
+<body id="home">
 
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5M14 6a6 6 0 0 1 6 6v3M4 15v-3a6 6 0 0 1 6-6M3 15h18a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/></symbol>
@@ -40,7 +42,17 @@
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.300zM9 8c-1 3 3 7.500 6.500 7l1-1.500-2.500-1.200-1 1c-1.200-.5-2.300-1.600-2.800-2.800l1-1L10 7z"/></symbol>
   </svg>
 
-  <div class="topbar" id="home">
+  <div class="strip">
+    <div class="wrap">
+      <ul class="top-contact">
+        <li><svg class="icon"><use href="#i-phone"/></svg><span><a dir="ltr" href="tel:+97333557361">+973-33557361</a> <a dir="ltr" href="tel:+97333382039">+973-33382039</a></span></li>
+        <li><svg class="icon"><use href="#i-mail"/></svg><a dir="ltr" href="mailto:info@technoprobh.com">info@technoprobh.com</a></li>
+        <li><svg class="icon"><use href="#i-pin"/></svg><span dir="ltr">Office 2401, Road 735, Alsharqi (East Riffa), Block 907, Kingdom of Bahrain</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="topbar">
     <div class="wrap topbar-row">
       <!-- Stand-in cropped from the design image. Replace with the client's original logo file. -->
       <a class="logo" href="#home"><img src="src/assets/images/tp-logo.png" width="230" height="66" alt="Techno Pro Contracting Services"></a>
@@ -48,17 +60,8 @@
         <strong dir="ltr">TechnoPro Contracting Services W.L.L.</strong>
         <strong lang="ar" dir="rtl">شركة تكنوبرو للخدمات المقاولات ذ.م.م.</strong>
       </div>
-      <ul class="top-contact">
-        <li><svg class="icon"><use href="#i-phone"/></svg><span><a dir="ltr" href="tel:+97333557361">+973-33557361</a><br><a dir="ltr" href="tel:+97333382039">+973-33382039</a></span></li>
-        <li><svg class="icon"><use href="#i-mail"/></svg><a dir="ltr" href="mailto:info@technoprobh.com">info@technoprobh.com</a></li>
-        <li><svg class="icon"><use href="#i-pin"/></svg><span dir="ltr">Office 2401, Road 735,<br>Alsharqi (East Riffa), Block 907,<br>Kingdom of Bahrain</span></li>
-      </ul>
       <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
-    </div>
-  </div>
-
-  <nav class="nav" aria-label="Main">
-    <div class="wrap nav-row">
+      <nav class="nav" aria-label="Main">
       <div id="menu" class="menu">
         <a href="#home">Home</a>
         <div class="drop">
@@ -71,14 +74,19 @@
         </div>
         <a href="#contactus">Contact Us</a>
       </div>
+      </nav>
     </div>
     <div class="progress" aria-hidden="true"></div>
-  </nav>
+  </header>
 
   <main>
 
-    <section class="hero">
-      <div class="hero-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+    <!-- The 3D site model. It holds still while the text scrolls past; see src/js/scene.js -->
+    <div class="stage" aria-hidden="true"><canvas></canvas></div>
+
+    <div class="flow">
+
+    <section class="hero" data-stop="overview">
       <div class="hero-inner">
         <div class="pair">
           <h1 dir="ltr" data-split>TechnoPro Contracting Services W.L.L.</h1>
@@ -87,11 +95,10 @@
         <p class="hero-lead" dir="ltr"><span>Construction</span><span>HVAC &amp; MEP</span><span>Landscaping &amp; Gardening</span></p>
         <a class="btn" href="#contactus">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="hero-photo"><img src="src/assets/images/hero.jpg" width="532" height="235" alt=""></div>
     </section>
 
-    <section id="divisions" class="wrap divisions">
-      <a class="division tilt" href="#construction">
+    <section id="divisions" class="divisions" data-stop="divisions">
+      <a class="division" href="#construction" data-focus="construction">
         <span class="division-photo"><img src="src/assets/images/construction.jpg" width="285" height="79" alt=""></span>
         <span class="badge"><svg class="icon bob"><use href="#i-helmet"/></svg></span>
         <span class="division-text">
@@ -100,7 +107,7 @@
           <span class="pill">Learn More <svg class="icon"><use href="#i-arrow"/></svg></span>
         </span>
       </a>
-      <a class="division tilt" href="#hvac-mep">
+      <a class="division" href="#hvac-mep" data-focus="hvac">
         <span class="division-photo"><img src="src/assets/images/hvac.jpg" width="285" height="79" alt=""></span>
         <span class="badge"><svg class="icon spin"><use href="#i-snow"/></svg></span>
         <span class="division-text">
@@ -109,7 +116,7 @@
           <span class="pill">Learn More <svg class="icon"><use href="#i-arrow"/></svg></span>
         </span>
       </a>
-      <a class="division tilt" href="#landscaping">
+      <a class="division" href="#landscaping" data-focus="landscaping">
         <span class="division-photo"><img src="src/assets/images/landscaping.jpg" width="285" height="79" alt=""></span>
         <span class="badge"><svg class="icon sway"><use href="#i-leaf"/></svg></span>
         <span class="division-text">
@@ -120,9 +127,8 @@
       </a>
     </section>
 
-    <section id="construction" class="section">
-      <div class="wrap detail">
-        <div class="detail-main">
+    <section class="part">
+        <div class="intro" id="construction" data-stop="construction">
           <span class="badge big reveal"><svg class="icon bob"><use href="#i-helmet"/></svg></span>
           <div class="pair kicker reveal"><span dir="ltr">Construction Division</span><span lang="ar" dir="rtl">قسم الإنشاءات</span></div>
           <div class="pair">
@@ -132,18 +138,16 @@
           <p class="reveal" dir="ltr">TechnoPro Contracting Services W.L.L.’s Construction Division brings together civil engineering, heavy fabrication, industrial upkeep, and skilled workforce deployment under one roof. Backed by experienced coordinators, certified technicians, and safety-focused site supervision, we execute projects on schedule across industrial, commercial, and infrastructure sites in the Kingdom of Bahrain.</p>
         </div>
         <ul class="services">
-          <li class="slide"><div class="pair"><h3 dir="ltr">Building Construction &amp; Civil Works</h3><h3 lang="ar" dir="rtl">أعمال البناء والإنشاءات المدنية</h3></div><p dir="ltr">New construction, extensions, structural concrete repairs, grouting, waterproofing, blockwork, plastering, industrial and commercial painting, and fit-out/finishing works.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Structural &amp; Mechanical Piping Fabrication</h3><h3 lang="ar" dir="rtl">التصنيع الإنشائي وتمديد الأنابيب الميكانيكية</h3></div><p dir="ltr">Custom steel structures, platforms, heavy-duty trench covers, fencing enclosures, pipe spools, process piping fabrication, modifications, and on-site installation.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Industrial Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الصناعية</h3></div><p dir="ltr">Ongoing plant and facility upkeep, shutdown support, equipment installation, high-level structural bolting and inspections, and MEP maintenance.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Technical Manpower Supply</h3><h3 lang="ar" dir="rtl">توفير العمالة الفنية</h3></div><p dir="ltr">Qualified and experienced welders, pipe fitters, fabricators, electricians, plumbers, civil technicians, riggers, helpers, and site supervisors for short-term and long-term project deployments.</p></li>
+          <li class="step" data-stop="c1"><div class="pair"><h3 dir="ltr">Building Construction &amp; Civil Works</h3><h3 lang="ar" dir="rtl">أعمال البناء والإنشاءات المدنية</h3></div><p dir="ltr">New construction, extensions, structural concrete repairs, grouting, waterproofing, blockwork, plastering, industrial and commercial painting, and fit-out/finishing works.</p></li>
+          <li class="step" data-stop="c2"><div class="pair"><h3 dir="ltr">Structural &amp; Mechanical Piping Fabrication</h3><h3 lang="ar" dir="rtl">التصنيع الإنشائي وتمديد الأنابيب الميكانيكية</h3></div><p dir="ltr">Custom steel structures, platforms, heavy-duty trench covers, fencing enclosures, pipe spools, process piping fabrication, modifications, and on-site installation.</p></li>
+          <li class="step" data-stop="c3"><div class="pair"><h3 dir="ltr">Industrial Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الصناعية</h3></div><p dir="ltr">Ongoing plant and facility upkeep, shutdown support, equipment installation, high-level structural bolting and inspections, and MEP maintenance.</p></li>
+          <li class="step" data-stop="c4"><div class="pair"><h3 dir="ltr">Technical Manpower Supply</h3><h3 lang="ar" dir="rtl">توفير العمالة الفنية</h3></div><p dir="ltr">Qualified and experienced welders, pipe fitters, fabricators, electricians, plumbers, civil technicians, riggers, helpers, and site supervisors for short-term and long-term project deployments.</p></li>
         </ul>
-      </div>
-      <div class="wrap cta reveal"><p dir="ltr">Planning a civil build, fabrication job, or shutdown? Share your BOQ or site requirements for a quotation.</p><a class="btn" href="#contactus" data-division="Construction">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="cta" data-stop="construction-out"><p dir="ltr">Planning a civil build, fabrication job, or shutdown? Share your BOQ or site requirements for a quotation.</p><a class="btn" href="#contactus" data-division="Construction">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     </section>
 
-    <section id="hvac-mep" class="section tint">
-      <div class="wrap detail">
-        <div class="detail-main">
+    <section class="part">
+        <div class="intro" id="hvac-mep" data-stop="hvac">
           <span class="badge big reveal"><svg class="icon spin"><use href="#i-snow"/></svg></span>
           <div class="pair kicker reveal"><span dir="ltr">HVAC &amp; MEP Division</span><span lang="ar" dir="rtl">قسم التكييف والأعمال الكهروميكانيكية</span></div>
           <div class="pair">
@@ -153,18 +157,16 @@
           <p class="reveal" dir="ltr">Our HVAC &amp; MEP Division delivers reliable cooling, mechanical, electrical, and plumbing solutions for commercial buildings, industrial facilities, and residential developments across Bahrain. From new installations to preventive maintenance and emergency troubleshooting, our technical team keeps systems operating efficiently in demanding Gulf conditions.</p>
         </div>
         <ul class="services">
-          <li class="slide"><div class="pair"><h3 dir="ltr">HVAC &amp; Chiller Systems</h3><h3 lang="ar" dir="rtl">أنظمة التكييف والمبردات</h3></div><p dir="ltr">Supply, installation, testing, and commissioning of chillers, AHUs, FCUs, package units, and split/VRF systems.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Chilled Water Piping &amp; Ducting</h3><h3 lang="ar" dir="rtl">تمديدات المياه المبردة والمجاري الهوائية</h3></div><p dir="ltr">Custom chilled water piping networks, insulation, duct fabrication, modification, and valve replacement.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Compressors, Pumps &amp; Control Panels</h3><h3 lang="ar" dir="rtl">الضواغط والمضخات ولوحات التحكم</h3></div><p dir="ltr">Repair, overhaul, alignment, and maintenance of compressors, booster/circulation pumps, electrical switchgear, and HVAC control panels.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Preventive &amp; Corrective Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الوقائية والتصحيحية</h3></div><p dir="ltr">Annual Maintenance Contracts (AMCs), routine servicing, fault diagnostics, and breakdown support.</p></li>
+          <li class="step" data-stop="h1"><div class="pair"><h3 dir="ltr">HVAC &amp; Chiller Systems</h3><h3 lang="ar" dir="rtl">أنظمة التكييف والمبردات</h3></div><p dir="ltr">Supply, installation, testing, and commissioning of chillers, AHUs, FCUs, package units, and split/VRF systems.</p></li>
+          <li class="step" data-stop="h2"><div class="pair"><h3 dir="ltr">Chilled Water Piping &amp; Ducting</h3><h3 lang="ar" dir="rtl">تمديدات المياه المبردة والمجاري الهوائية</h3></div><p dir="ltr">Custom chilled water piping networks, insulation, duct fabrication, modification, and valve replacement.</p></li>
+          <li class="step" data-stop="h3"><div class="pair"><h3 dir="ltr">Compressors, Pumps &amp; Control Panels</h3><h3 lang="ar" dir="rtl">الضواغط والمضخات ولوحات التحكم</h3></div><p dir="ltr">Repair, overhaul, alignment, and maintenance of compressors, booster/circulation pumps, electrical switchgear, and HVAC control panels.</p></li>
+          <li class="step" data-stop="h4"><div class="pair"><h3 dir="ltr">Preventive &amp; Corrective Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الوقائية والتصحيحية</h3></div><p dir="ltr">Annual Maintenance Contracts (AMCs), routine servicing, fault diagnostics, and breakdown support.</p></li>
         </ul>
-      </div>
-      <div class="wrap cta reveal"><p dir="ltr">Need reliable HVAC or chiller support for your facility? Request a site inspection and quotation from our engineering team.</p><a class="btn" href="#contactus" data-division="HVAC &amp; MEP">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="cta" data-stop="hvac-out"><p dir="ltr">Need reliable HVAC or chiller support for your facility? Request a site inspection and quotation from our engineering team.</p><a class="btn" href="#contactus" data-division="HVAC &amp; MEP">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     </section>
 
-    <section id="landscaping" class="section">
-      <div class="wrap detail">
-        <div class="detail-main">
+    <section class="part">
+        <div class="intro" id="landscaping" data-stop="landscaping">
           <span class="badge big reveal"><svg class="icon sway"><use href="#i-leaf"/></svg></span>
           <div class="pair kicker reveal"><span dir="ltr">Landscaping &amp; Gardening Division</span><span lang="ar" dir="rtl">قسم تنسيق الحدائق والبستنة</span></div>
           <div class="pair">
@@ -174,15 +176,15 @@
           <p class="reveal" dir="ltr">The Landscaping &amp; Gardening Division designs, builds, and maintains functional, vibrant outdoor spaces for corporate towers, hotels, residential compounds, and industrial premises throughout Bahrain. We combine practical site preparation with disciplined ongoing care tailored to the local climate.</p>
         </div>
         <ul class="services">
-          <li class="slide"><div class="pair"><h3 dir="ltr">Garden Layout &amp; Site Preparation</h3><h3 lang="ar" dir="rtl">تخطيط الحدائق وتجهيز المواقع</h3></div><p dir="ltr">Grading, soil conditioning, hardscape/softscape preparation, and outdoor layout planning.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Ornamental &amp; Tropical Planting</h3><h3 lang="ar" dir="rtl">الزراعة التجميلية والاستوائية</h3></div><p dir="ltr">Supply and planting of shade trees, shrubs, groundcovers, turf, and seasonal flowers.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Irrigation Systems</h3><h3 lang="ar" dir="rtl">أنظمة الري</h3></div><p dir="ltr">Installation, modification, and maintenance of automated drip and sprinkler irrigation networks.</p></li>
-          <li class="slide"><div class="pair"><h3 dir="ltr">Routine Grounds Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الدورية للمساحات الخضراء</h3></div><p dir="ltr">Daily or scheduled garden labor, watering, pruning, fertilization, pest control, and lawn upkeep under flexible Annual Maintenance Contracts (AMCs).</p></li>
+          <li class="step" data-stop="l1"><div class="pair"><h3 dir="ltr">Garden Layout &amp; Site Preparation</h3><h3 lang="ar" dir="rtl">تخطيط الحدائق وتجهيز المواقع</h3></div><p dir="ltr">Grading, soil conditioning, hardscape/softscape preparation, and outdoor layout planning.</p></li>
+          <li class="step" data-stop="l2"><div class="pair"><h3 dir="ltr">Ornamental &amp; Tropical Planting</h3><h3 lang="ar" dir="rtl">الزراعة التجميلية والاستوائية</h3></div><p dir="ltr">Supply and planting of shade trees, shrubs, groundcovers, turf, and seasonal flowers.</p></li>
+          <li class="step" data-stop="l3"><div class="pair"><h3 dir="ltr">Irrigation Systems</h3><h3 lang="ar" dir="rtl">أنظمة الري</h3></div><p dir="ltr">Installation, modification, and maintenance of automated drip and sprinkler irrigation networks.</p></li>
+          <li class="step" data-stop="l4"><div class="pair"><h3 dir="ltr">Routine Grounds Maintenance</h3><h3 lang="ar" dir="rtl">الصيانة الدورية للمساحات الخضراء</h3></div><p dir="ltr">Daily or scheduled garden labor, watering, pruning, fertilization, pest control, and lawn upkeep under flexible Annual Maintenance Contracts (AMCs).</p></li>
         </ul>
-      </div>
-      <div class="wrap cta reveal"><p dir="ltr">Keep your property’s outdoor spaces green year-round. Contact us for a tailored landscaping proposal or AMC.</p><a class="btn" href="#contactus" data-division="Landscaping &amp; Gardening">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="cta" data-stop="landscaping-out"><p dir="ltr">Keep your property’s outdoor spaces green year-round. Contact us for a tailored landscaping proposal or AMC.</p><a class="btn" href="#contactus" data-division="Landscaping &amp; Gardening">Get a Quotation <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     </section>
 
+    </div>
   </main>
 
   <footer id="contactus" class="footer">

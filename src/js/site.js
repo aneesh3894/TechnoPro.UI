@@ -36,7 +36,6 @@
     ticking = false;
     var max = root.scrollHeight - innerHeight;
     progress.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
-    nav.classList.toggle('stuck', scrollY > 90);
 
     var current = links[0];
     stops.forEach(function (stop) {
@@ -85,6 +84,16 @@
   }
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
+  /* The line on screen where text is being read: mid-screen, or below the model on upright screens */
+  function readLine(edge) {
+    return function () {
+      var box = document.querySelector('.stage').getBoundingClientRect();
+      var upright = matchMedia('(orientation: portrait)').matches;
+      var head = document.querySelector('.topbar').offsetHeight;
+      return edge + ' ' + Math.round(upright ? (head + box.height + innerHeight) / 2 : head + box.height / 2) + 'px';
+    };
+  }
+
   var mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: reduce)', function () {
@@ -97,84 +106,38 @@
       return SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'gs-word', aria: 'none' });
     }
 
-    /* Opening sequence */
+    /* Opening sequence; the 3D model puts itself together at the same time (scene.js) */
     var title = words('.hero h1');
     var titleAr = words('.hero-ar');
     gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.9 } })
-      .set('.hero-inner', { autoAlpha: 1 })
-      .from('.logo, .company, .top-contact, .burger', { y: -40, opacity: 0, stagger: 0.12, clearProps: 'all' })
-      .fromTo('.hero-photo img', { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 1.6 }, 0.2)
-      .from('.hero-photo', { clipPath: 'inset(0% 0% 0% 100%)', duration: 1.4, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.2)
-      .from(title.words, { yPercent: 120, rotation: 6, stagger: 0.08 }, 0.5)
-      .from(titleAr.words, { yPercent: 120, stagger: 0.1 }, 0.9)
-      .from('.hero-lead span', { y: 30, opacity: 0, stagger: 0.15 }, 1.2)
-      .from('.hero .btn', { scale: 0.6, opacity: 0, ease: 'back.out(2)' }, 1.4);
+      .set('.hero > *', { autoAlpha: 1 })
+      .from('.logo, .company, .burger', { y: -24, opacity: 0, stagger: 0.1, clearProps: 'all' })
+      .from(title.words, { yPercent: 120, stagger: 0.08 }, 0.3)
+      .from(titleAr.words, { yPercent: 120, stagger: 0.08 }, 0.7)
+      .from('.hero-lead span', { y: 20, opacity: 0, stagger: 0.12 }, 1)
+      .from('.hero .btn', { y: 20, opacity: 0, clearProps: 'all' }, 1.3);
 
-    /* Hero drifts apart as the visitor scrolls away */
-    gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } })
-      .fromTo('.hero-photo img', { yPercent: 0 }, { yPercent: 14, ease: 'none', immediateRender: false }, 0)
-      .to('.hero-sky', { y: 80, ease: 'none' }, 0);
+    /* Division list comes in from the edge */
+    gsap.from('.division', { x: -60, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: '.divisions', start: 'top 70%' } });
 
-    /* Division cards swing up, then their badges pop in */
-    gsap.timeline({ scrollTrigger: { trigger: '.divisions', start: 'top 92%' }, delay: 0.5 })
-      .from('.division', { y: 110, opacity: 0, rotationX: -35, transformOrigin: 'center bottom', duration: 1, stagger: 0.16, ease: 'power3.out' })
-      .from('.division .badge', { scale: 0, rotation: -180, duration: 0.8, stagger: 0.16, ease: 'back.out(2)' }, 0.5)
-      .from('.division-photo img', { scale: 1.4, duration: 1.6, stagger: 0.16, ease: 'power2.out' }, 0);
-
-    /* Headings rise word by word */
+    /* Section headings rise word by word */
     all('[data-split]').forEach(function (el) {
       if (el.closest('.hero')) return;
-      gsap.from(words(el).words, { yPercent: 120, rotation: 4, duration: 0.8, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+      gsap.from(words(el).words, { yPercent: 120, duration: 0.8, stagger: 0.05, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
     });
 
-    /* General reveals */
-    var reveals = all('.reveal');
-    gsap.set(reveals, { y: 44, opacity: 0 });
-    ScrollTrigger.batch(reveals, {
-      start: 'top 92%',
+    /* The pipe beside each division's services fills as they are read */
+    all('.services').forEach(function (list) {
+      gsap.fromTo(list, { '--fill': 0 }, { '--fill': 1, ease: 'none', scrollTrigger: { trigger: list, start: readLine('top'), end: readLine('bottom'), scrub: 0.4, invalidateOnRefresh: true } });
+    });
+    all('.step').forEach(function (step) {
+      ScrollTrigger.create({ trigger: step, start: readLine('center'), endTrigger: '.footer', end: 'bottom top', toggleClass: 'on' });
+    });
+
+    ScrollTrigger.batch('.reveal', {
+      start: 'top 95%',
       once: true,
-      onEnter: function (batch) { gsap.to(batch, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out', overwrite: 'auto' }); }
+      onEnter: function (batch) { gsap.from(batch, { y: 30, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', clearProps: 'all' }); }
     });
-
-    /* Service rows slide in; the row being read is marked in blue */
-    all('.slide').forEach(function (row) {
-      gsap.from(row, { x: (innerWidth > 960 ? 120 : 40), opacity: 0, rotation: innerWidth > 960 ? 2 : 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 92%' } });
-      ScrollTrigger.create({ trigger: row, start: 'top 72%', end: 'bottom 30%', toggleClass: 'on' });
-    });
-  });
-
-  /* Mouse effects: cards tilt in 3D, buttons lean towards the pointer */
-  mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', function () {
-    var undo = [];
-    function follow(el, move, leave) {
-      el.addEventListener('pointermove', move);
-      el.addEventListener('pointerleave', leave);
-      undo.push(function () {
-        el.removeEventListener('pointermove', move);
-        el.removeEventListener('pointerleave', leave);
-      });
-    }
-
-    all('.tilt').forEach(function (card) {
-      function tilt(x, y) { gsap.to(card, { rotationY: x, rotationX: y, duration: 0.5, ease: 'power2.out', overwrite: 'auto' }); }
-      follow(card, function (event) {
-        var box = card.getBoundingClientRect();
-        var x = (event.clientX - box.left) / box.width;
-        var y = (event.clientY - box.top) / box.height;
-        tilt((x - 0.5) * 14, (0.5 - y) * 14);
-      }, function () { tilt(0, 0); });
-    });
-
-    all('.btn').forEach(function (button) {
-      var xTo = gsap.quickTo(button, 'x', { duration: 0.4, ease: 'power3' });
-      var yTo = gsap.quickTo(button, 'y', { duration: 0.4, ease: 'power3' });
-      follow(button, function (event) {
-        var box = button.getBoundingClientRect();
-        xTo((event.clientX - box.left - box.width / 2) * 0.2);
-        yTo((event.clientY - box.top - box.height / 2) * 0.3);
-      }, function () { xTo(0); yTo(0); });
-    });
-
-    return function () { undo.forEach(function (fn) { fn(); }); };
   });
 }());
